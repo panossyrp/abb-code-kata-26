@@ -25,19 +25,25 @@ void update_backstage(Item &input)
     }
 }
 
+void update_sulfuras(Item const &input)
+{
+}
+
+bool check_if_normal_item(std::string input_name)
+{
+    return (input_name != "Aged Brie" && input_name != "Backstage passes to a TAFKAL80ETC concert" && input_name != "Sulfuras, Hand of Ragnaros");
+}
+
 void GildedRose::updateQuality()
 {
     for (int i = 0; i < items.size(); i++)
     {
         // This if checks normal items
-        if (items[i].name != "Aged Brie" && items[i].name != "Backstage passes to a TAFKAL80ETC concert")
+        if (check_if_normal_item(items[i].name))
         {
             if (items[i].quality > 0) // Could be applicable for all cases
             {
-                if (items[i].name != "Sulfuras, Hand of Ragnaros")
-                {
-                    items[i].quality = items[i].quality - 1;
-                }
+                items[i].quality = items[i].quality - 1;
             }
         }
         else // Aged Brie and Backstage
