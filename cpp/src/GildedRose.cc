@@ -38,6 +38,12 @@ void GildedRose::updateQuality()
 {
     for (int i = 0; i < items.size(); i++)
     {
+
+        if (items[i].name != "Sulfuras, Hand of Ragnaros")
+        {
+            items[i].sellIn = items[i].sellIn - 1;
+        }
+
         // This if checks normal items
         if (is_normal_item(items[i].name))
         {
@@ -57,11 +63,6 @@ void GildedRose::updateQuality()
                     update_backstage(items[i]);
                 }
             }
-        }
-
-        if (items[i].name != "Sulfuras, Hand of Ragnaros")
-        {
-            items[i].sellIn = items[i].sellIn - 1;
         }
 
         if (items[i].sellIn < 0)
