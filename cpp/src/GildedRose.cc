@@ -29,7 +29,7 @@ void update_sulfuras(Item const &input)
 {
 }
 
-bool check_if_normal_item(std::string input_name)
+bool is_normal_item(std::string input_name)
 {
     return (input_name != "Aged Brie" && input_name != "Backstage passes to a TAFKAL80ETC concert" && input_name != "Sulfuras, Hand of Ragnaros");
 }
@@ -39,7 +39,7 @@ void GildedRose::updateQuality()
     for (int i = 0; i < items.size(); i++)
     {
         // This if checks normal items
-        if (check_if_normal_item(items[i].name))
+        if (is_normal_item(items[i].name))
         {
             if (items[i].quality > 0) // Could be applicable for all cases
             {
@@ -66,24 +66,18 @@ void GildedRose::updateQuality()
 
         if (items[i].sellIn < 0)
         {
-            if (items[i].name != "Aged Brie")
+            if (is_normal_item(items[i].name))
             {
-                if (items[i].name != "Backstage passes to a TAFKAL80ETC concert")
+                if (items[i].quality > 0)
                 {
-                    if (items[i].quality > 0)
-                    {
-                        if (items[i].name != "Sulfuras, Hand of Ragnaros")
-                        {
-                            items[i].quality = items[i].quality - 1;
-                        }
-                    }
-                }
-                else
-                {
-                    items[i].quality = items[i].quality - items[i].quality;
+                    items[i].quality = items[i].quality - 1;
                 }
             }
-            else
+            else if (items[i].name == "Backstage passes to a TAFKAL80ETC concert")
+            {
+                items[i].quality = items[i].quality - items[i].quality;
+            }
+            else if (items[i].name == "Aged Brie")
             {
                 if (items[i].quality < 50)
                 {
