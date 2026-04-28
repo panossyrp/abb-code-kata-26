@@ -6,13 +6,33 @@ GildedRose::GildedRose(vector<Item> &items) : items(items)
 {
 }
 
+void update_backstage(Item &input)
+{
+    if (input.sellIn < 11)
+    {
+        if (input.quality < 50)
+        {
+            input.quality = input.quality + 1;
+        }
+    }
+
+    if (input.sellIn < 6)
+    {
+        if (input.quality < 50)
+        {
+            input.quality = input.quality + 1;
+        }
+    }
+}
+
 void GildedRose::updateQuality()
 {
     for (int i = 0; i < items.size(); i++)
     {
+        // This if checks normal items
         if (items[i].name != "Aged Brie" && items[i].name != "Backstage passes to a TAFKAL80ETC concert")
         {
-            if (items[i].quality > 0)
+            if (items[i].quality > 0) // Could be applicable for all cases
             {
                 if (items[i].name != "Sulfuras, Hand of Ragnaros")
                 {
@@ -20,7 +40,7 @@ void GildedRose::updateQuality()
                 }
             }
         }
-        else
+        else // Aged Brie and Backstage
         {
             if (items[i].quality < 50)
             {
@@ -28,21 +48,7 @@ void GildedRose::updateQuality()
 
                 if (items[i].name == "Backstage passes to a TAFKAL80ETC concert")
                 {
-                    if (items[i].sellIn < 11)
-                    {
-                        if (items[i].quality < 50)
-                        {
-                            items[i].quality = items[i].quality + 1;
-                        }
-                    }
-
-                    if (items[i].sellIn < 6)
-                    {
-                        if (items[i].quality < 50)
-                        {
-                            items[i].quality = items[i].quality + 1;
-                        }
-                    }
+                    update_backstage(items[i]);
                 }
             }
         }
