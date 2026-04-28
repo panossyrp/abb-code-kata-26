@@ -28,6 +28,11 @@ void update_backstage(Item &input)
             input.quality = input.quality + 1;
         }
     }
+
+    if (input.sellIn < 0)
+    {
+        input.quality = 0;
+    }
 }
 
 void update_sulfuras(Item const &input)
@@ -85,11 +90,7 @@ void GildedRose::updateQuality()
 
         if (items[i].sellIn < 0)
         {
-            if (items[i].name == "Backstage passes to a TAFKAL80ETC concert")
-            {
-                items[i].quality = items[i].quality - items[i].quality;
-            }
-            else if (items[i].name == "Aged Brie")
+            if (items[i].name == "Aged Brie")
             {
                 if (items[i].quality < 50)
                 {
