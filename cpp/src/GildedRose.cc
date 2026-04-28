@@ -51,6 +51,14 @@ void GildedRose::updateQuality()
             {
                 items[i].quality = items[i].quality - 1;
             }
+
+            if (items[i].sellIn < 0)
+            {
+                if (items[i].quality > 0)
+                {
+                    items[i].quality = items[i].quality - 1;
+                }
+            }
         }
         else // Aged Brie and Backstage
         {
@@ -67,14 +75,8 @@ void GildedRose::updateQuality()
 
         if (items[i].sellIn < 0)
         {
-            if (is_normal_item(items[i].name))
-            {
-                if (items[i].quality > 0)
-                {
-                    items[i].quality = items[i].quality - 1;
-                }
-            }
-            else if (items[i].name == "Backstage passes to a TAFKAL80ETC concert")
+
+            if (items[i].name == "Backstage passes to a TAFKAL80ETC concert")
             {
                 items[i].quality = items[i].quality - items[i].quality;
             }
