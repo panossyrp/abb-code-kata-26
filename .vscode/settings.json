@@ -1,5 +1,6 @@
 {
     "cmake.buildDirectory": "${workspaceFolder}/cpp/build",
     "cmake.sourceDirectory": "${workspaceFolder}/cpp",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.inlineSuggest.enabled": false
 }
